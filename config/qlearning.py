@@ -209,12 +209,12 @@ print ("Configuration seed: {}\n".format(seed))
 ### seed for each simulation, but the entire experiment will still be deterministic
 ### given the same initial (global) seed.
 
-kernel_seeds = np.random.RandomState(seed=np.random.randint(low=0,high=2**32))
+kernel_seeds = np.random.RandomState(seed=np.random.randint(low=0, high=2 ** 32, dtype='uint64'))
 
 symbol_seeds = {}
-for sym in symbols:  symbol_seeds[sym] = np.random.RandomState(seed=np.random.randint(low=0,high=2**32))
+for sym in symbols:  symbol_seeds[sym] = np.random.RandomState(seed=np.random.randint(low=0, high=2 ** 32, dtype='uint64'))
 
-agent_seeds = [ np.random.RandomState(seed=np.random.randint(low=0,high=2**32)) ] * num_agents
+agent_seeds = [ np.random.RandomState(seed=np.random.randint(low=0, high=2 ** 32, dtype='uint64')) ] * num_agents
 
 
 

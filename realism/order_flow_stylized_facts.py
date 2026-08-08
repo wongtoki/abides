@@ -109,7 +109,7 @@ def bundled_stream_interarrival_times(bundled_streams):
         if symbol not in interarrivals_dict.keys():
             interarrivals_dict[symbol] = interarrival_times
         else:
-            interarrivals_dict[symbol] = interarrivals_dict[symbol].append(interarrival_times)
+            interarrivals_dict[symbol] = pd.concat([interarrivals_dict[symbol], interarrival_times])
 
         year_offset += 1
 
